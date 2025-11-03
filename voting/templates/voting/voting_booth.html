@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Voting Booth - {{ election.title }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="p-4 mb-4 bg-primary text-white rounded-3 shadow-lg">
+            <h1 class="display-4">🗳️ {{ election.title }}</h1>
+            <p class="lead">{{ election.description }}</p>
+            <p>Voting is open until: <strong>{{ election.end_date|date:"F j, Y, P" }}</strong></p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">Select Your Candidate</h2>
+        <form method="post">
+            {% csrf_token %}
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                {% for candidate in candidates %}
+                <div class="col">
+                    <div class="card h-100 shadow-sm candidate-card" data-candidate-id="{{ candidate.id }}">
+                        <div class="text-center p-3">
+                            {% if candidate.profile_photo %}
+                                <img src="{{ candidate.profile_photo.url }}" class="card-img-top rounded-circle mb-3" alt="{{ candidate.name }}" style="width: 150px; height: 150px; object-fit: cover;">
+                            {% else %}
+                                <div class="rounded-circle bg-light d-inline-flex align-items-center justify-content-center mb-3" style="width: 150px; height: 150px; font-size: 3rem;">👤</div>
+                            {% endif %}
+                        </div>
+                        <div class="card-body text-center">
+                            <h5 class="card-title">{{ candidate.name }}</h5>
+                            <p class="card-text text-muted">{{ candidate.manifesto|truncatechars:100 }}</p>
+                            <div class="form-check d-flex justify-content-center">
+                                <input class="form-check-input" type="radio" name="candidate_id" id="candidate_{{ candidate.id }}" value="{{ candidate.id }}" required>
+                                <label class="form-check-label ms-2" for="candidate_{{ candidate.id }}">
+                                    Vote for this Candidate
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <div class="d-grid gap-2 mt-5">
+                <button type="submit" class="btn btn-danger btn-lg" onclick="return confirm('Are you sure you want to cast your vote? You cannot change it later.');">
+                    Cast Provisional Vote & Confirm via OTP
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    .candidate-card {
+        cursor: pointer;
+        transition: all 0.3s;
+        border: 2px solid transparent;
+    }
+    .candidate-card:hover {
+        border-color: #0d6efd;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+    }
+    .candidate-card .form-check-input:checked ~ .form-check-label {
+        font-weight: bold;
+        color: #0d6efd;
+    }
+    .candidate-card .form-check-input:checked {
+        border-color: #0d6efd;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.candidate-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const radio = this.querySelector('input[type="radio"]');
+                radio.checked = true;
+            });
+        });
+    });
+</script>
+{% endblock %}

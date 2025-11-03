@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">Welcome to the {{ role }} Dashboard</h1>
+        <p class="col-md-8 fs-4">You are logged in as **{{ email }}**.</p>
+        <hr class="my-4">
+        
+        {% if is_manager %}
+            <p>As the **Voting Manager**, you have full control over the system. Your tasks include:</p>
+            <ul>
+                <li>Approving new Admin accounts in the <a href="/admin/" class="link-primary">Django Admin</a>.</li>
+                <li>Creating new Elections and uploading Candidate profiles.</li>
+                <li>Viewing and publishing final election results.</li>
+            </ul>
+            <a class="btn btn-primary btn-lg" href="{% url 'election_list' %}" role="button">Go to Election Management</a>
+            <a class="btn btn-secondary btn-lg" href="/admin/" role="button">Go to Django Admin</a>
+        {% elif is_admin %}
+            <p>As an **Admin**, your primary responsibility is **Voter Management**. Your tasks include:</p>
+            <ul>
+                <li>Registering eligible voters (students/staff) to ensure only authorized individuals can vote.</li>
+                <li>Viewing the list of registered voters.</li>
+            </ul>
+            <a class="btn btn-success btn-lg" href="{% url 'voter_registration' %}" role="button">Go to Voter Management</a>
+        {% elif is_voter %}
+            <p>As a **Voter**, your task is to cast your vote in the active election. Your tasks include:</p>
+            <ul>
+                <li>Viewing the current election and candidates.</li>
+                <li>Casting your vote and confirming it via OTP email.</li>
+            </ul>
+            <a class="btn btn-info btn-lg text-white" href="{% url 'voting_booth' %}" role="button">Go to Voting Booth</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

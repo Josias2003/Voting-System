@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Voting Status{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        {% if status == 'no_active_election' %}
+            <div class="alert alert-info text-center p-5">
+                <h1 class="alert-heading">No Active Election</h1>
+                <p class="lead">There is currently no election open for voting.</p>
+                <hr>
+                <p class="mb-0">Please check back later or contact the Voting Manager for more information.</p>
+            </div>
+        {% elif status == 'already_voted' %}
+            <div class="alert alert-warning text-center p-5">
+                <h1 class="alert-heading">Vote Already Cast</h1>
+                <p class="lead">You have already cast and confirmed your vote for the **{{ election.title }}** election.</p>
+                <hr>
+                <p class="mb-0">Thank you for participating!</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

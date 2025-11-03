@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Results Not Available{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="alert alert-warning text-center p-5">
+            <h1 class="alert-heading">Results Not Available Yet</h1>
+            <p class="lead">The results for the **{{ election.title }}** election are not yet ready to be published.</p>
+            <hr>
+            <p>The election is scheduled to end on: **{{ election.end_date|date:"F j, Y, P" }}**.</p>
+            <p class="mb-0">Please check back after the election has concluded and the Voting Manager has published the final tally.</p>
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'election_list' %}" class="btn btn-outline-primary">← Back to Election List</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
